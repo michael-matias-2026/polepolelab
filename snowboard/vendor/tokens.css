@@ -1,0 +1,47 @@
+:root {
+  /* Sanzo Wada #268 Authentic Swatches */
+  --wada-olive: #253122;        /* Deep Slate Olive */
+  --wada-sienna: #BB7125;       /* Raw Sienna */
+  --wada-nile: #BCE4E5;         /* Nile Blue */
+  --wada-drab: #B59392;         /* Light Brown Drab */
+
+  /* Accessible Text & Surface Tokens */
+  --wada-sienna-deep: #945414;  /* WCAG AA text/badge Raw Sienna */
+  --wada-nile-deep: #1E4B4E;    /* WCAG AA text/label Nile Blue */
+  --wada-paper: #F7F4EF;        /* Default light canvas */
+  --wada-surface: #FFFFFF;      /* Card surface */
+  --wada-bone: #FAF7F2;         /* Light text on dark olive */
+  --wada-ink: #1E241C;          /* Primary body ink */
+  --wada-ink-soft: #50574D;     /* Secondary ink */
+  --wada-ink-muted: #6B6761;    /* Footer & metadata ink */
+  --wada-border: #DDD3D1;       /* Soft Light Brown Drab border */
+  --wada-rule: #E9E2DF;         /* Hairline table/row rule */
+
+  /* Soft Tonal Washes */
+  --wada-sienna-wash: #FBF4EC;
+  --wada-sienna-border: #DFC0A3;
+  --wada-olive-wash: #EDF2EC;
+  --wada-olive-border: #BCC9B9;
+  --wada-nile-wash: #EAF5F5;
+  --wada-nile-border: #9CCFD1;
+  --wada-alert: #9A3412;
+  --wada-alert-wash: #FDF3EC;
+
+  /* Typography */
+  --font-en: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-he: "Heebo", "DM Sans", sans-serif;
+  --font-mono: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+@media print {
+  *, *::before, *::after {
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+}

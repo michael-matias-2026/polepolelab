@@ -1,0 +1,342 @@
+/* The two ways in from the valley */
+.homeActions .dayButton{color:#253122;background:#ffb656;box-shadow:0 6px 21px #1f2c2342}
+.homeActions .dayButton:hover{background:#ffcb86}
+@media(min-width:1171px){
+  .homeActions{gap:clamp(9px,1vw,16px)}
+  .homeActions .pill{min-width:0;padding:0 clamp(16px,1.52vw,28px);font-size:clamp(15px,1.2vw,18px)}
+  .homeActions .dayButton{min-width:152px}
+}
+@media(min-width:760px) and (max-width:1170px),(orientation:landscape) and (max-height:630px){
+  .homeActions .dayButton{grid-column:1/2}
+  .homeActions .accent{grid-column:2/-1}
+}
+@media(max-width:759px) and (orientation:portrait){
+  .homeActions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .homeActions .dayButton,.homeActions .accent{grid-column:1/-1;height:52px;font-size:17px}
+  .homeActions .glass{height:48px}
+}
+@media(max-width:759px) and (orientation:portrait) and (max-height:720px){
+  .homeActions .dayButton,.homeActions .accent{grid-column:auto;font-size:14px}
+  .homeActions .accent svg{display:none}
+}
+
+.dayLobby,.dayOverlay,.dayHUD{position:absolute;inset:0;--day-width:calc(100% - var(--left) - var(--right));--day-height:calc(100% - var(--top) - var(--bottom));--pine:#173b38;--amber:#ffbd61}
+.dayLobby,.dayOverlay{pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:var(--top) var(--right) var(--bottom) var(--left)}
+.dayLobby{background:linear-gradient(90deg,transparent 28%,#19333152);justify-content:flex-end;padding-right:max(6vw,var(--right))}
+.dayOverlay{background:#172a2b66}
+.dayBox{min-width:0;width:min(470px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--bone);color:var(--ink);border:1px solid #fff9;border-radius:25px;padding:20px;box-shadow:0 15px 64px #16282640,0 4px 14px #2531221a;overflow:hidden}
+.dayBox>*{flex-shrink:0}
+.dayBox .scrollWrap,.scrollWrap{min-height:0;position:relative;display:flex;flex-direction:column;flex-shrink:1}
+.dayScroll{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;pointer-events:auto}
+.dayScroll>button,.dayScroll>*{flex-shrink:0}
+.dayScroll button{touch-action:pan-y}
+.dayCue{display:none}
+.dayScroll.more+.dayCue{display:flex;align-items:center;gap:4px;position:absolute;bottom:2px;left:50%;transform:translateX(-50%);border-radius:24px;padding:4px 12px;color:#fff;background:#143f40;font-size:12px;box-shadow:var(--shadow);pointer-events:none;white-space:nowrap;z-index:2}
+.dayHeading{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding:0 0 15px}
+.dayHeading>i{background:var(--amber);width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:50%}
+.dayHeading>div,.dayHeading>h2{margin-right:auto;min-width:0}
+.dayHeading h2{font-size:27px;line-height:1.08;letter-spacing:-.04em}
+.dayHeading p,.dayHeading small{font-size:14px;letter-spacing:-.01em;color:var(--muted)}
+.dayHeading .round{background:white}
+.dayHeading .help{margin-right:-5px}
+.dayBox h3{font-size:17px;letter-spacing:-.022em;margin:15px 0 10px}
+.dayPlans{padding:0 3px 4px}
+.planChoice{background:white;border:1px solid var(--rule);border-radius:14px;margin:6px 0;overflow:hidden}
+.planChoice.picked{background:#e8f4f4;border-color:#629a99;box-shadow:0 1px 3px #25312212}
+.planChoice>button{width:100%;justify-content:flex-start;padding:5px 13px;gap:11px;text-align:left;min-height:46px;font-size:15px;color:var(--olive)}
+.planChoice button:focus-visible{outline-offset:-3px}
+.planChoice button svg:first-child{color:var(--wada-nile-deep)}
+.planChoice button b{flex:1}
+.planChoice button:hover,.customPicker .dayScroll button:hover{background:#133d3b0a}
+.planChoice.picked button{color:var(--wada-nile-deep)}
+.planCopy{padding:0 15px 13px;line-height:1.38;color:#2d4845;font-size:14px}
+.planCopy p+p{margin-top:5px}
+.planCopy .routeNote{color:#35504b;font-size:13px;font-weight:700}
+.planCredit{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+.planCredit small{font-size:11px;color:#405f62}
+.planCredit small:last-child{font-weight:700}
+.dayGap{color:var(--wada-alert);font-weight:700}
+.chooseFoot{padding:0 3px}
+.chooseFoot h3{margin-top:8px}
+.chooseFoot>.pill,.mapPanel>.pill{width:100%;height:52px;font-size:16px}
+.guideModes{display:flex;background:#e6e9e3;padding:3px;border-radius:15px;gap:3px}
+.guideModes button{font-size:14px;flex:1 1 0;min-width:0;border-radius:12px;white-space:nowrap;padding:0 6px;letter-spacing:-.02em;color:#3c4842}
+.guideModes button:nth-child(2){flex:1.55}
+.guideModes button:last-child{flex:1.2}
+.guideModes [aria-pressed=true]{background:var(--pine);color:white;box-shadow:0 2px 6px #16302f30}
+.guideText,.keyHelp{font-size:14px;color:#3b4e45;margin-top:7px;line-height:1.4}
+.practice{display:flex;gap:8px;align-items:center;color:#6b431c;margin:12px 0;line-height:1.35;font-size:13px}
+.dayPause .dayScroll{padding:0 3px}
+.keyHelp{margin:14px 0 18px;font-size:15px}
+.customPicker{height:755px}
+.customPicker .dayHeading h2{font-size:21px}
+.customPicker>p{font-size:13px;color:var(--muted);margin:7px 4px 0}
+.destSearch{border:1px solid var(--border);padding:0 12px;background:white;display:flex;align-items:center;gap:8px;margin-top:15px;border-radius:14px}
+.destSearch input{width:100%;min-width:0;min-height:48px;border:none;background:none;user-select:text;-webkit-user-select:text;font-size:16px}
+.customPicker .dayScroll{padding:0 6px 10px}
+.customPicker .dayScroll h3{color:var(--wada-nile-deep)}
+.customPicker .dayScroll button{width:100%;text-align:left;border-bottom:1px solid var(--rule);justify-content:flex-start;font-size:14px;gap:10px;padding:6px 2px}
+.customPicker .dayScroll button span{flex:1;overflow-wrap:anywhere}
+
+/* Navigation stays at the top. Leave the lower half free for steering. */
+.dayHead{position:absolute;inset:var(--top) var(--right) auto var(--left);display:grid;grid-template-columns:356px 1fr 168px;grid-template-rows:auto auto;gap:8px;align-items:start;z-index:3;pointer-events:none}
+.dayIdentity,.dayTools,#dayMini{border:1px solid #ffffffa6;box-shadow:0 3px 20px #142a3030;overflow:hidden}
+.dayIdentity{background:#fffffff5;border-radius:20px;padding:13px 17px 14px;position:relative}
+.dayIdentity>p{display:flex;align-items:center;gap:6px;line-height:1.28;color:var(--muted);font-size:13px;font-weight:700}
+.dayIdentity .dot{width:9px;height:9px}
+.dayIdentity h2{color:#19322f;margin:3px 0 7px;letter-spacing:-.03em;font-size:23px}
+.goalRow{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.16;color:#1c5052}
+.goalRow b{min-width:0;overflow-wrap:anywhere}
+.goalRow span{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.goalRow i{color:#af571a;flex:none}
+.dayIdentity .progressTrack{position:absolute;bottom:0;left:0;right:0;height:5px;background:#d1e2de}
+#dayProgress{height:100%;background:var(--route);transform-origin:left}
+#dayMini{grid-area:1/3/3/4;border-radius:19px;border:3px solid white;display:block;position:relative;background:#d4dedf}
+#dayMini canvas{display:block;width:100%;height:auto}
+#dayMini i{position:absolute;bottom:4px;right:4px;color:white;background:#1f363bde;padding:5px;border-radius:7px}
+.dayTools{display:flex;grid-area:2/1/3/2;align-items:center;border-radius:24px;padding:2px 3px 2px 15px;background:#fdfefbf7;justify-content:space-between}
+.dayTools .dayClock{display:flex;gap:6px;align-items:center;letter-spacing:-.02em;color:#173b38;margin-right:6px}
+.dayClock b{font-size:16px;font-variant-numeric:tabular-nums}
+.dayClock span{font-size:13px;color:var(--muted);margin-left:3px}
+.dayHUD[data-mode="Recommended"] .dayClock svg{display:none}
+.dayHUD[data-mode="Recommended"] .dayClock span{margin-left:0}
+.dayTools button{border-radius:24px;color:var(--pine)}
+.dayTools button:hover{background:#e5efee}
+#facts{padding:0 9px;gap:3px;font-size:13px}
+#facts[aria-pressed=true]{background:#d2ede9;color:#134642}
+#facts[aria-pressed=false]{text-decoration:line-through;color:#705952}
+.dayNotes{grid-area:3/1/4/2;min-width:0;pointer-events:none;z-index:2}
+.dayNotes:not(:has(>div:not([hidden]))){display:none}
+.dayNotes>div{box-shadow:var(--shadow);border-radius:17px;font-size:15px;line-height:1.42;background:#133735f2;color:#fff;padding:14px 16px}
+#dayFact{padding-top:6px;background:#fffffff5;color:#182d2b;border-top:4px solid #1e615e}
+#dayFact>div{display:flex;align-items:center;gap:6px;color:#175451;font-size:13px;margin:0 -8px 0 0}
+#dayFact button{margin:-6px 0 -3px auto}
+#dayFact p{font-size:15px;line-height:1.39}
+#dayFact small{display:block;margin-top:8px;color:#506460;font-size:11px;overflow-wrap:anywhere}
+#dayReminder,#dayRecovery{display:flex;align-items:center;gap:10px}
+#dayReminder{background:#6c3b19}
+#dayRecovery button{margin-left:auto}
+#dayStats{background:#173533ea;color:white;position:absolute;bottom:calc(var(--bottom) + 2px);left:var(--left);padding:11px 16px;box-shadow:var(--shadow);border-radius:24px;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.dayCaption{background:#163734f2;color:white;padding:19px 24px;border-radius:21px;position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(510px,var(--day-width));text-align:center;box-shadow:var(--shadow)}
+.dayCaption h3{font-size:21px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dayCaption p{margin:7px auto 0;font-size:15px;max-width:395px;color:#edfaf9;line-height:1.36;text-wrap:balance}
+.dayCaption>div{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dayCaption .pill{white-space:normal;flex:auto;padding:0 14px;font-size:15px}
+.dayCaption .primary{background:var(--amber);color:var(--olive)}
+.dayCaption .glass{background:#214743}
+.dayRideControls{display:flex;gap:5px;border-radius:17px;background:white;box-shadow:var(--shadow);position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);overflow:hidden;width:min(385px,var(--day-width))}
+.dayRideControls .pace{flex:1}
+.dayRideControls #tilt{font-size:14px;border-left:1px solid var(--rule);padding:0 14px}
+.dayRideControls #tilt[aria-pressed=true]{background:var(--amber)}
+.dayHUD .steerZone{top:calc(var(--top) + 165px)}
+.dayHUD .brake{bottom:calc(var(--bottom) + 88px)}
+.dayHUD .steerZone>span,.dayHUD .brake{background:#112e2de3}
+.dayHUD .steerZone.held>span,.dayHUD .brake.held{background:var(--amber);color:var(--olive)}
+#app:has(.dayHUD) #notices{bottom:auto;top:42%;text-align:center;font-size:13px}
+
+/* Directional enamel blades on a shared post. The arrow rotates in the
+   rider's frame using the actual first bearing of each graph option. */
+.signPanel{position:absolute;right:var(--right);bottom:var(--bottom);display:flex;flex-direction:column;align-items:stretch;width:min(446px,var(--day-width));max-height:calc(var(--day-height) - 190px);gap:7px;pointer-events:auto;isolation:isolate}
+.signPanel:before{content:"";position:absolute;z-index:-1;left:calc(50% - 13px);width:26px;bottom:calc(-1 * var(--bottom));top:20px;background:linear-gradient(90deg,#54463a,#916b45 23%,#b48a5d 42%,#856444 65%,#61452d);border:1px solid #503a27;box-shadow:0 2px 6px #19343a44}
+.postHead{position:relative;flex:none;border-radius:17px;background:#183731f5;color:white;box-shadow:var(--shadow);padding:13px 17px 14px;overflow:hidden}
+.postHead>div{display:flex;gap:8px;align-items:center;font-size:16px;color:#ffcb81;line-height:1.23}
+.postHead>div b{overflow-wrap:anywhere}
+.postHead>div span{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px;color:white;white-space:nowrap}
+.postHead p{margin-top:5px;font-size:14px;line-height:1.35}
+#signWarning{color:#ffe0a6;font-weight:700}
+#signCount{background:var(--amber);height:4px;position:absolute;bottom:0;left:0;right:0;transform-origin:left}
+.daySigns{padding:5px 7px 10px;display:flex;flex-direction:column;gap:10px;scroll-padding:8px}
+.daySign{display:flex;gap:11px;align-items:center;min-height:84px;position:relative;text-align:left;background:var(--sign);color:white;border-radius:10px;border:2px solid white;box-shadow:0 3px 1px #172736,0 6px 11px #1e30294f,inset 0 1px 5px #ffffff38;padding:9px 14px 9px 12px;width:100%;letter-spacing:-.01em}
+.daySign:before,.daySign:after{content:"";position:absolute;width:4px;height:4px;top:6px;right:7px;background:#d7e5ec;border-radius:50%;box-shadow:0 1px 2px #0f1723a1}
+.daySign:after{top:auto;bottom:6px}
+.daySign.recommended{box-shadow:0 0 0 4px var(--amber),0 0 0 5px #6c461e,0 7px 12px #29190344}
+.daySign:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.daySign:hover{filter:brightness(1.13)}
+.daySign .turnArrow{border-radius:50%;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;background:white;color:var(--sign);transform:rotate(calc(var(--bearing) - 90deg))}
+.daySign .turnArrow svg{stroke-width:2.6}
+.signCopy{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}
+.signCopy strong{font-size:19px;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
+.signCopy small{font-weight:500;line-height:1.23;font-size:13px;overflow-wrap:anywhere}
+.signTurn{display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;line-height:1.18;text-align:center;max-width:58px;gap:4px}
+.signTurn svg{stroke-width:3.2;color:#183731;background:var(--amber);border-radius:50%;padding:2px;width:24px;height:24px}
+.signFoot{border-radius:8px;padding:5px 7px;background:#193736ed;color:#f5fbfb;text-align:center;font-size:12px}
+.otherJoins summary,.otherJoins p{background:var(--bone);color:var(--pine);padding:11px 15px;border-radius:12px}
+.otherJoins summary{min-height:44px;cursor:pointer;font-size:14px;font-weight:700;touch-action:pan-y}
+.otherJoins p{font-size:13px;border-radius:0 0 12px 12px;padding-top:0}
+.otherJoins[open] summary{border-radius:12px 12px 0 0}
+.otherJoins .daySign{margin-top:10px}
+
+/* Map and end-of-day log */
+.mapPanel,.daySummary{width:min(560px,100%);height:min(820px,100%)}
+.mapPanel>canvas,.logScroll canvas{display:block;width:100%;height:auto;border-radius:16px;background:#d9e3eb}
+.mapPanel>canvas{margin:15px 0 7px;max-height:43vh;object-fit:contain}
+.mapLegend{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--pine)}
+.mapLegend span:nth-child(2){color:var(--wada-sienna-deep)}
+.mapList>div{display:flex;padding:7px 3px;gap:14px;border-bottom:1px solid var(--rule);justify-content:space-between}
+.mapList>div small{font-weight:700;white-space:nowrap;align-self:center}
+.mapList>p,.logScroll>p{font-size:13px;line-height:1.4;margin:8px 0;color:var(--muted)}
+.mapPanel>.pill{margin-top:12px}
+.daySummary .scrollWrap,.mapPanel .scrollWrap{flex:1}
+.logScroll{padding:0 6px 12px}
+.logScroll>h3:first-child{margin:12px 0;font-size:19px}
+.logScroll canvas{max-height:28vh;object-fit:contain}
+.dayTotals{display:flex;align-items:flex-start;justify-content:space-around;margin:16px 0;color:var(--olive)}
+.dayTotals>div{text-align:center;flex:1;font-size:24px;letter-spacing:-.04em;line-height:1.24}
+.dayTotals small{font-size:13px;letter-spacing:0;display:block;margin-top:3px;color:var(--muted)}
+.dayTotals>div+div{border-left:1px solid var(--border)}
+.logItems{display:flex;flex-wrap:wrap;gap:6px}
+.logItem{display:inline-flex;gap:7px;font-size:14px;align-items:center;line-height:1.35;color:#213b35}
+.logItems .logItem{border:1px solid var(--rule);background:white;padding:5px 9px;border-radius:12px;font-size:13px}
+.daySummary .stack{margin-top:12px}
+
+@media(max-width:1120px){
+  #dayStats{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(var(--bottom) + 174px);font-size:13px;padding:8px 14px}
+  .is-ride #dayStats{bottom:calc(var(--bottom) + 152px)}
+  .is-lift #dayStats{bottom:calc(var(--bottom) + 176px)}
+  .is-transfer #dayStats{bottom:calc(var(--bottom) + 112px)}
+  .signPanel{width:min(405px,calc(var(--day-width) - 370px))}
+}
+
+@media(max-width:759px) and (orientation:portrait){
+  .dayLobby{align-items:flex-end;justify-content:center;padding-right:var(--right);background:linear-gradient(180deg,#1933310d,#1933315e)}
+  .dayBox{padding:14px 13px;border-radius:22px}
+  .dayHeading{gap:7px;padding-bottom:9px}
+  .dayHeading>i{width:37px;height:37px}
+  .dayHeading h2{font-size:23px}
+  .dayHeading p,.dayHeading small{font-size:12px}
+  .dayBox h3{margin:10px 0 7px;font-size:16px}
+  .planChoice>button{padding:5px 10px;font-size:14px;gap:8px;line-height:1.24}
+  .planCopy{font-size:13px;padding:0 11px 10px}
+  .planCopy .routeNote{font-size:12px}
+  .planCredit{gap:3px;margin-top:5px}
+  .planCredit small{font-size:10px}
+  .guideModes button{font-size:13px;padding:0 3px}
+  .guideText{font-size:13px}
+  .practice{font-size:12px;margin:9px 0}
+  .dayHead{grid-template-columns:1fr clamp(86px,25vw,115px);grid-template-rows:auto auto;gap:7px}
+  .dayIdentity{padding:10px 11px 12px;border-radius:16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .dayIdentity h2{font-size:19px;margin:5px 0}
+  .dayIdentity>p{font-size:12px;gap:4px}
+  .goalRow{gap:4px;font-size:12px}
+  .goalRow i svg{width:14px}
+  #dayMini{grid-area:1/2/2/3;border-radius:16px;height:auto;align-self:start;border-width:2px}
+  #dayMini i{padding:3px}
+  .dayTools{grid-area:2/1/3/3;padding:1px 3px 1px 12px}
+  .dayClock span{font-size:12px}
+  .dayNotes{grid-column:1/-1}
+  .dayNotes>div{font-size:14px}
+  #dayFact{padding:3px 14px 11px}
+  #dayFact p{font-size:14px;line-height:1.32}
+  #dayFact small{margin-top:5px}
+  .dayCaption{padding:15px 13px;border-radius:18px}
+  .dayCaption h3{font-size:18px}
+  .dayCaption p{font-size:14px}
+  .dayCaption .pill{font-size:14px;padding:0 8px;gap:6px}
+  .dayCaption>div{margin-top:10px}
+  .dayHUD .steerZone{top:42%;padding-bottom:10px;bottom:calc(var(--bottom) + 66px)}
+  .is-junction{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:var(--top) var(--right) var(--bottom) var(--left)}
+  .is-junction .dayHead{position:static;flex:none}
+  .is-junction .signPanel{position:relative;right:auto;bottom:auto;width:100%;max-height:min(45vh,400px);min-height:0;gap:5px}
+  .postHead{padding:10px 13px 12px}
+  .postHead>div{font-size:15px}
+  .postHead p{font-size:13px}
+  .daySign{padding:8px 11px 8px 10px;gap:8px;min-height:79px}
+  .daySign .turnArrow{width:34px;height:34px}
+  .turnArrow svg{width:24px;height:24px}
+  .signCopy strong{font-size:17px}
+  .signCopy small{font-size:12px}
+  .signTurn{font-size:11px;max-width:51px}
+  .dayTotals>div{font-size:21px}
+  .dayTotals small{font-size:12px}
+  .logScroll>h3:first-child{font-size:17px}
+  .mapPanel,.daySummary{height:auto;max-height:100%}
+  .mapPanel .scrollWrap,.daySummary .scrollWrap{flex:auto}
+  .logScroll{padding-inline:3px}
+  .mapPanel>canvas{max-height:38vh}
+}
+@media(max-width:365px) and (orientation:portrait){
+  .dayBox{padding:9px}
+  .dayHeading{gap:4px}
+  .dayHeading>i{display:none}
+  .dayHeading .round{margin-right:0}
+  .guideModes button{font-size:12px}
+  #facts span{display:none}
+  .dayTools .dayClock{flex-direction:column;gap:0;align-items:flex-start}
+  .dayClock svg{display:none}
+  .dayClock span{font-size:11px;margin-left:0}
+  .dayCaption .pill{font-size:13px}
+  .daySign{gap:5px}
+  .signCopy strong{font-size:15px}
+  .signTurn{max-width:45px}
+  .goalRow{font-size:11px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .dayHead{grid-template-columns:1fr 84px}
+  .dayClock svg{display:none}
+  .dayIdentity h2{font-size:17px}
+  .dayIdentity{padding:7px 10px 9px}
+  .guideText{margin-top:3px}
+  .chooseFoot h3{display:none}
+  #dayFact p{font-size:12px}
+  #dayFact small{font-size:10px}
+  .dayCaption p{font-size:13px}
+  .dayCaption{padding:10px 12px}
+  .dayBox h3{margin-top:6px}
+  .is-walk #dayStats{bottom:calc(var(--bottom) + 164px)}
+  .is-lift #dayStats{bottom:calc(var(--bottom) + 148px)}
+}
+@media(orientation:landscape) and (max-height:630px){
+  .dayBox{padding:12px 15px;overflow:auto;max-height:100%}
+  .dayLobby .dayBox:not(.customPicker){display:grid;grid-template-columns:1fr 1fr;width:min(750px,100%);gap:0 14px;grid-template-rows:auto minmax(0,1fr)}
+  .dayLobby{padding-right:var(--right);justify-content:center}
+  .dayHeading{grid-column:1/-1;padding-bottom:4px;gap:6px}
+  .dayHeading>i{display:none}
+  .dayHeading h2{font-size:20px}
+  .dayHeading>div{display:flex;gap:12px;align-items:center}
+  .dayBox h3{margin:6px 0;font-size:15px}
+  .planCopy,.planCopy .routeNote,.guideText,.practice{font-size:12px}
+  .planChoice>button{font-size:13px}
+  .guideModes button{font-size:12px}
+  .dayHead{grid-template-columns:258px 1fr 92px;gap:5px}
+  .dayIdentity{padding:8px 10px}
+  .dayIdentity h2{font-size:17px}
+  .dayIdentity p,.goalRow{font-size:12px}
+  #dayMini{grid-area:1/3/2/4}
+  .dayTools{padding:0 4px 0 8px}
+  .dayClock span,.dayClock svg,#facts span{display:none}
+  #dayFact p,.dayNotes>div{font-size:12px}
+  .dayNotes>div{padding:7px 12px}
+  #dayFact small{font-size:10px;margin-top:3px}
+  .dayHUD #dayStats{bottom:auto;top:calc(var(--top) + 45px);left:calc(var(--left) + 267px);transform:none;font-size:11px;padding:6px 9px}
+  .dayCaption{width:min(395px,51%);left:auto;right:var(--right);transform:none;padding:10px 13px}
+  .dayCaption h3{font-size:16px}
+  .dayCaption p{font-size:12px}
+  .dayCaption .pill{font-size:13px;min-height:44px}
+  .signPanel{max-height:calc(var(--day-height) - 100px);width:min(440px,51%)}
+  .postHead{padding:8px 12px}
+  .postHead p,.postHead>div{font-size:12px}
+  .daySign{min-height:72px;padding:7px 13px}
+  .signCopy strong{font-size:16px}
+  .signCopy small{font-size:12px}
+  .dayHUD .steerZone{top:40%;bottom:var(--bottom);padding:0 var(--right) 0 var(--left)}
+  .dayHUD .brake{bottom:var(--bottom);left:calc(100% - var(--right) - 103px)}
+  .dayRideControls{width:330px}
+  .daySummary .stack{flex-direction:row}
+  .daySummary .stack button{flex:1;font-size:13px;white-space:normal}
+  .daySummary .dayHeading small{font-size:12px}
+  .mapPanel{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:12px;width:min(760px,100%)}
+  .mapPanel>canvas{max-height:calc(var(--day-height) - 126px);grid-column:1;grid-row:2/4;align-self:center;margin:0}
+  .mapPanel .mapLegend{grid-area:4/1/5/2;align-self:center;font-size:11px}
+  .mapPanel h3{grid-area:2/2/3/3}
+  .mapPanel .scrollWrap{grid-area:3/2/4/3}
+  .mapPanel .pill{grid-area:4/2/5/3;margin-top:3px;height:44px;min-height:44px;font-size:13px}
+}
+@media(orientation:landscape) and (max-width:640px){
+  .dayHUD .brake{left:50%;bottom:calc(var(--bottom) + 64px)}
+}
+.hotelPlay{display:grid;grid-template-columns:1fr 1.94fr;gap:8px}
+.hotelPlay .dayButton{color:var(--olive);background:#ffb656}
+.hotelPlay .pill{gap:6px;min-width:0;font-size:14px;white-space:normal}
+.hotelPlay .pill svg{width:18px}
+#dayHomePin{--pin-offset:0px}
+@media(max-width:970px){#dayHomePin{display:none}}

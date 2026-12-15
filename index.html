@@ -4,55 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f8f7f1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1f2340">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Pole Pole Lab</title>
 <meta name="description" content="Small experiments for living an experience before you live it.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://polepolelab.com/">
 <meta property="og:title" content="Pole Pole Lab"><meta property="og:description" content="Small experiments for living an experience before you live it.">
-<meta property="og:image" content="https://polepolelab.com/horse/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/horse/icon.svg">
+<meta property="og:image" content="https://polepolelab.com/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
 <style>
-  :root { --paper:#f8f7f1; --ink:#1d2a2c; --soft:#5d6b6b; --line:#dcd9cc; --accent:#2f5d5a; }
+  @font-face { font-family:"Fraunces"; src:url(/assets/fonts/Fraunces-400.ttf) format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"DM Sans"; src:url(/assets/fonts/DMSans-400.ttf) format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"DM Sans"; src:url(/assets/fonts/DMSans-500.ttf) format("truetype"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"DM Sans"; src:url(/assets/fonts/DMSans-700.ttf) format("truetype"); font-weight:700; font-display:swap; }
+
+  /* Kilimanjaro at first light: night sky, ember dawn, glacier, volcanic rock, savanna */
+  :root {
+    --night:#1f2340; --dusk:#4b3a5e; --ember:#d9642e; --gold:#f2b24a;
+    --glacier:#f4f7f6; --ice:#cfe2e6; --rock:#2b2421; --lava:#6a4734;
+    --savanna:#f3ebdc; --acacia:#4f5a32;
+    --ink:#2b2421; --soft:#6b5d52; --line:rgba(43,36,33,.14);
+  }
   * { box-sizing:border-box; }
-  html, body { margin:0; background:var(--paper); color:var(--ink);
-    font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:72px 24px 56px; }
-  .mark { font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600; }
-  h1 { font:600 clamp(40px, 9vw, 68px)/1.02 Georgia, "Times New Roman", serif; letter-spacing:-.02em; margin:14px 0 18px; }
-  .lede { font-size:20px; color:var(--soft); max-width:34em; margin:0 0 10px; }
-  .lede em { color:var(--ink); font-style:normal; font-weight:600; }
-  h2 { font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin:56px 0 16px; font-weight:600; }
-  a.card { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:18px;
-    overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04); transition:transform .15s ease, box-shadow .15s ease; }
-  a.card:hover, a.card:focus-visible { transform:translateY(-2px); box-shadow:0 10px 28px rgba(29,42,44,.12); outline:none; }
-  .card img { display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; background:#e9e7de; }
-  .card .body { padding:18px 20px 20px; }
-  .card h3 { font:600 24px/1.2 Georgia, "Times New Roman", serif; margin:0 0 6px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--savanna); color:var(--ink);
+    font:400 17px/1.55 "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  /* Hero: Kibo at sunrise */
+  .hero { position:relative; overflow:hidden; color:var(--glacier);
+    background:linear-gradient(180deg, var(--night) 0%, #2c2a4d 32%, var(--dusk) 56%, #a24f3e 78%, var(--ember) 91%, var(--gold) 100%); }
+  .hero .sky { position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:clamp(40px, 6vw, 72px) 24px 0; }
+  .mark { display:flex; align-items:center; gap:10px; font-weight:700; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--ice); }
+  .mark svg { width:26px; height:18px; flex:none; }
+  h1 { font:400 clamp(46px, 9vw, 88px)/.98 "Fraunces", Georgia, serif; letter-spacing:-.02em; margin:16px 0 16px; }
+  .lede { max-width:32em; font-size:clamp(17px, 2.2vw, 20px); color:rgba(244,247,246,.86); margin:0 0 6px; }
+  .lede b { color:var(--glacier); font-weight:500; }
+  .peak { display:block; width:100%; height:clamp(150px, 20.9vw, 300px); margin-top:clamp(4px, 2vw, 16px); position:relative; z-index:1; }
+  .alt { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(clamp(150px, 20.9vw, 300px) * .8 + 16px); z-index:2; white-space:nowrap;
+    font-size:12px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#f4f7f6; text-shadow:0 1px 6px rgba(31,35,64,.6); }
+
+  main { max-width:1080px; margin:0 auto; padding:44px 24px 40px; }
+  h2 { font-size:13px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--lava); margin:0 0 20px;
+    display:flex; align-items:center; gap:14px; }
+  h2::after { content:""; flex:1; border-top:2px dotted rgba(106,71,52,.35); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:22px; }
+  a.card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:#fffaf1; border:1px solid var(--line);
+    border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(43,36,33,.05);
+    transition:transform .18s ease, box-shadow .18s ease; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 14px 34px rgba(43,36,33,.16); }
+  a.card:focus-visible { outline:none; box-shadow:0 0 0 3px var(--gold), 0 14px 34px rgba(43,36,33,.16); }
+  .card img { display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; background:#e8dcc6; }
+  .card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#b4521f; }
+  .card h3 { font:400 26px/1.15 "Fraunces", Georgia, serif; margin:2px 0; color:var(--rock); }
   .card p { margin:0; color:var(--soft); }
-  .card .go { display:inline-block; margin-top:12px; color:var(--accent); font-weight:600; }
-  footer { margin-top:64px; padding-top:18px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+  .go { margin-top:auto; padding-top:12px; font-weight:700; color:var(--acacia); }
+  .go small { font-weight:400; color:var(--soft); font-size:14px; }
+
+  footer { max-width:1080px; margin:0 auto; padding:8px 24px 48px; color:var(--soft); font-size:14px; }
+  footer .rule { border-top:1px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-between; }
+  @media (prefers-reduced-motion: reduce) { a.card { transition:none; } a.card:hover { transform:none; } }
 </style>
 </head>
 <body>
+<header class="hero">
+  <div class="sky">
+    <div class="mark"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 17 L9 6 L11 7.5 L13.5 4.5 L16 4.5 L18 7 L25 17 Z" fill="#f4f7f6" opacity=".9"/><path d="M11 7.5 L13.5 4.5 L16 4.5 L18 7 L16.4 6.6 L14.6 7.6 L12.8 6.8 Z" fill="#cfe2e6"/></svg>Pole Pole Lab</div>
+    <h1>Slowly, slowly.</h1>
+    <p class="lede"><b>Pole pole</b> is Swahili for “slowly, slowly”, the pace of the climb on Kilimanjaro.</p>
+    <p class="lede">Small experiments for living an experience before you live it.</p>
+  </div>
+  <svg class="peak" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><clipPath id="kibo"><path d="M110 300 C 320 252 470 152 592 92 C 616 80 640 70 668 66 L 700 62 L 780 60 L 850 66 C 876 72 892 80 906 88 C 1010 142 1130 232 1350 300 Z"/></clipPath></defs>
+    <!-- Mawenzi: Kilimanjaro's jagged second summit, further away so lighter -->
+    <path d="M990 300 L1060 214 L1074 222 L1088 182 L1098 196 L1110 150 L1120 176 L1132 160 L1142 186 L1154 168 L1166 198 L1180 192 L1200 222 L1250 248 L1380 300 Z" fill="#5a4763"/>
+    <!-- Kibo: the broad, flat-topped dome -->
+    <path d="M110 300 C 320 252 470 152 592 92 C 616 80 640 70 668 66 L 700 62 L 780 60 L 850 66 C 876 72 892 80 906 88 C 1010 142 1130 232 1350 300 Z" fill="#4a3852"/>
+    <!-- what is left of the glaciers: separate fields on the rim, blunt tongues -->
+    <g clip-path="url(#kibo)">
+      <path d="M598 84 C 616 74 640 62 664 60 C 680 62 690 72 690 80 C 682 88 672 96 660 97 C 648 98 640 92 628 96 C 616 99 606 94 598 88 Z" fill="#f4f7f6"/>
+      <path d="M698 56 L 744 56 C 754 64 756 76 748 84 C 740 92 728 88 718 92 C 706 94 698 86 696 76 C 695 66 696 60 698 56 Z" fill="#f4f7f6"/>
+      <path d="M762 54 L 852 58 C 858 70 854 82 842 88 C 830 93 820 86 808 92 C 796 97 784 90 774 93 C 764 94 756 84 758 72 C 758 64 760 58 762 54 Z" fill="#f4f7f6"/>
+      <path d="M866 62 C 884 70 900 78 912 86 C 904 98 890 106 874 106 C 864 105 858 96 860 86 C 860 78 862 70 866 62 Z" fill="#cfe2e6"/>
+    </g>
+    <!-- savanna foreground -->
+    <path d="M0 300 L0 266 C 200 252 400 270 620 262 C 860 252 1130 274 1440 256 L1440 300 Z" fill="#211b19"/>
+    <!-- umbrella acacia -->
+    <g stroke="#211b19" stroke-linecap="round" fill="none">
+      <path d="M402 266 C 401 254 400 246 401 238" stroke-width="7"/>
+      <path d="M401 240 C 392 230 380 223 364 216" stroke-width="4.5"/>
+      <path d="M401 240 C 410 229 424 222 442 214" stroke-width="4.5"/>
+      <path d="M401 238 C 400 228 401 220 404 212" stroke-width="3.5"/>
+      <path d="M380 224 L 372 214 M 424 222 L 432 213 M 391 228 L 386 216" stroke-width="2.5"/>
+    </g>
+    <path d="M330 214 C 340 205 358 202 372 204 C 382 196 404 195 416 200 C 430 196 452 198 462 203 C 474 204 486 208 490 213 C 470 217 444 216 424 216 C 400 217 372 218 346 217 C 338 217 332 216 330 214 Z" fill="#211b19"/>
+  </svg>
+  <div class="alt">Uhuru Peak · 5,895 m</div>
+</header>
+
 <main>
-  <div class="mark">Pole Pole Lab</div>
-  <h1>Slowly, slowly.</h1>
-  <p class="lede"><em>Pole pole</em> is Swahili for “slowly, slowly”, the pace of the climb on Kilimanjaro.</p>
-  <p class="lede">Small experiments for living an experience before you live it.</p>
-
   <h2>Experiments</h2>
-  <a class="card" href="/horse/">
-    <img src="/horse/share.jpg" width="1200" height="630" alt="Illustration from a 3D ride: riders on a winding snow track above chalets and mountains.">
-    <div class="body">
-      <h3>Horseback on snow, Avoriaz</h3>
-      <p>A 1½-hour ride above Avoriaz in the French Alps: ride it in 3D on the real terrain, then everything to know before you book.</p>
-      <p style="font-size:14px;margin-top:8px">Image: an illustration from the 3D ride, not a photo.</p>
-      <span class="go">Open the ride →</span>
-    </div>
-  </a>
-
-  <footer>Each experiment marks what comes from a source and what is illustration.</footer>
+  <div class="grid">
+    <a class="card" href="/snowboard/">
+      <img src="/snowboard/share.jpg" width="1200" height="630" alt="Frame from the 3D simulator: the slopes above Morzine.">
+      <div class="body">
+        <span class="kicker">3D snowboard · French Alps</span>
+        <h3>Morzine Mountain</h3>
+        <p>The real slopes of Morzine, Les Gets and Avoriaz, built from elevation and piste maps. Plan a first morning and ride it.</p>
+        <span class="go">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="/horse/">
+      <img src="/horse/share.jpg" width="1200" height="630" alt="Frame from the 3D ride: riders on a winding snow track above chalets.">
+      <div class="body">
+        <span class="kicker">3D ride + guide · Avoriaz</span>
+        <h3>Horseback on snow</h3>
+        <p>A 1½-hour ride above Avoriaz, on the real terrain. Ride it from the saddle, then everything to know before you book.</p>
+        <span class="go">Open →</span>
+      </div>
+    </a>
+    <a class="card" href="https://telaviv1909.com/">
+      <img src="/assets/tlv.jpg" width="1200" height="630" alt="Frame from the film: Tel Aviv in 1918 beside the skyline of 2024.">
+      <div class="body">
+        <span class="kicker">Film + 3D city · Tel Aviv</span>
+        <h3>Tel Aviv from the dunes</h3>
+        <p>115 years in 75 seconds, from the 1909 shell lottery to the 2024 skyline. Then explore the city year by year in 3D.</p>
+        <span class="go">Open <small>telaviv1909.com ↗</small></span>
+      </div>
+    </a>
+  </div>
 </main>
+
+<footer>
+  <div class="rule">
+    <span>Images are frames from each experiment, not photographs.</span>
+    <span>Pole pole · slowly, slowly</span>
+  </div>
+</footer>
 </body>
 </html>

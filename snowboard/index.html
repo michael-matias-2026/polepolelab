@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#253122">
+  <meta name="description" content="Explore the slopes of Morzine, Les Gets and Avoriaz. Trace connections and ride the mountains in 3D.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website"><meta property="og:url" content="https://polepolelab.com/snowboard/">
+  <meta property="og:title" content="Morzine Mountain"><meta property="og:description" content="Ride the slopes of Morzine, Les Gets and Avoriaz in 3D before you get there.">
+  <meta property="og:image" content="https://polepolelab.com/snowboard/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Morzine Mountain</title>
+  <link rel="icon" href="./mountain.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/DMSans-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./vendor/tokens.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./day.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="terrain" tabindex="0" aria-label="Interactive 3D mountain. Drag to orbit, pinch or scroll to zoom, double tap to focus."></canvas>
+    <div id="labels"></div>
+    <div id="ui"></div>
+    <div id="notices" role="status" aria-live="polite"></div>
+  </main>
+  <div id="loader" role="status">
+    <img width="66" height="66" src="./mountain.svg" alt="">
+    <h1>Morzine Mountain</h1>
+    <div class="loadRow"><span id="loadText">Loading the valley</span><strong id="percent">0%</strong></div>
+    <progress id="progress" max="100" value="0" aria-label="Loading mountain"></progress>
+    <button id="retry" hidden>Try again</button>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
