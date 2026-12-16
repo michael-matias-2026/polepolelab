@@ -351,6 +351,7 @@
       return (x-west).toFixed(2)+','+(z-north).toFixed(2);
     });
     all('.route-choice').forEach(button=>pressed(button,+button.dataset.select===number));
+    all('[data-summary]').forEach(summary=>summary.hidden=+summary.dataset.summary!==number);
     all('.line[data-route]').forEach(line=>line.classList.toggle('off',+line.dataset.route!==number));
     all('.turnspot').forEach(dot=>pointStyle(dot,...r.points[r.points.length-1]));
     seek.max=r.seconds;

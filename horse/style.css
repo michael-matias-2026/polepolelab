@@ -46,6 +46,7 @@ button.underline,.citation,.map-link:hover,.status a:hover,.computed:hover,.cred
 .plain:hover{background:#6e827d1a}
 .citation{font-size:.865rem;color:var(--forest);font-weight:700;line-height:1.4;gap:.22em;text-decoration-color:#8ba19b}
 .citation:hover{color:#1f6b56;text-decoration-color:currentColor}
+.link-tail{white-space:nowrap}
 .citation .icon{width:.91em;height:.91em}
 .truth,.eyebrow,.kicker,.legend>p,.jump>p{font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
 .truth{gap:.46em;letter-spacing:.075em;white-space:nowrap;vertical-align:middle}
@@ -94,7 +95,7 @@ header{position:sticky;top:0;z-index:8;background:var(--paper);border-bottom:1px
 .map-link{gap:.65em;color:var(--forest);font-size:16px;font-weight:700;min-height:45px}
 .map-link .icon{width:1.24em;height:1.24em}
 .status{margin-top:22px;font-size:14px;line-height:1.55;display:flex;gap:10px;align-items:baseline;color:#435754}
-.status strong{color:var(--ink)}
+.status strong{display:block;color:var(--ink);font-size:1.13em;letter-spacing:-.01em}
 .status i{display:block;flex-shrink:0;height:8px;width:8px;border-radius:50%;background:#c47a32;box-shadow:0 0 0 4px #d5935123;align-self:flex-start;margin:7px 0 0 3px}
 .status .out{margin-left:4px}
 .panorama{position:relative;width:100%;margin-top:8px;isolation:isolate}
@@ -264,7 +265,17 @@ select~.icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);wid
 .choice-panel{display:flex;flex-direction:column;gap:16px}
 .choices{border-top:1px solid var(--line)}
 .route-choice{display:block;text-align:left;width:100%;padding:21px 12px;border-bottom:1px solid var(--line)}
-.route-choice[aria-pressed=true]{background:#e5ebe3}
+.route-choice[aria-pressed=true]{background:#e5ebe3;box-shadow:inset 4px 0 var(--accent)}
+.selected-note{display:none}
+[aria-pressed=true] .selected-note,.route-summary>div>span{display:inline-block;font-size:12px;line-height:1.5;color:var(--forest);font-weight:bold;letter-spacing:.07em;text-transform:uppercase}
+[aria-pressed=true] .selected-note{display:block;margin:0 0 6px 29px}
+.route-summary{margin:0 0 15px}
+.route-summary>div{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}
+.route-summary>div>span{color:var(--accent)}
+.route-summary strong{font:400 23px/1.26 var(--serif);letter-spacing:-.026em}
+.route-summary p span{white-space:nowrap}
+.route-summary p span+span:before{content:"·";padding:0 .31em;color:var(--quiet)}
+.route-summary p{display:flex;flex-wrap:wrap;margin:6px 0 0;color:var(--quiet);font-size:15px;font-variant-numeric:tabular-nums}
 .route-choice:hover{background:#e7eeea}
 .radio{width:17px;height:17px;flex:none;border:1.5px solid #709187;border-radius:50%}
 [aria-pressed=true] .radio{background:var(--accent);box-shadow:inset 0 0 0 3px #f4f6ed;border-color:var(--accent)}
@@ -515,6 +526,7 @@ footer a .icon{margin-left:5px}
   .option-head strong{flex:auto}
   .option-head .estimated{display:block;width:100%;font-size:14px}
   .values,.type-note{padding-left:0;line-height:1.55}
+ [aria-pressed=true] .selected-note{margin-left:0}
   .values{display:block}
   .values span{display:block}
   .values span+span:before{display:none}
@@ -562,7 +574,7 @@ footer a .icon{margin-left:5px}
  .photograph figcaption{padding:17px var(--edge);align-items:end}
  .photo-title{font-size:12px;gap:5px}
  .photographer{line-height:1.2;gap:4px}
- .byline{font-size:10px;opacity:1}
+ .byline{font-size:12px;opacity:1}
  .byline>span{display:inline}
  .photo-controls .round{width:38px;min-height:38px;min-width:38px}
  .photo-controls .icon{width:19px;height:19px}
@@ -589,7 +601,7 @@ footer a .icon{margin-left:5px}
  .legend .truth .icon{width:18px;height:18px}
  .legend a{min-height:26px}
  .gallery-head>span{font-size:14px}
- .gallery-head .truth{font-size:9px}
+ .gallery-head .truth{font-size:11px}
  .gallery-head{padding-top:max(12px,env(safe-area-inset-top))}
  .chapter{padding-block:48px;scroll-margin-top:46px}
  .chapter-head{gap:16px;margin-bottom:25px}
@@ -608,7 +620,7 @@ footer a .icon{margin-left:5px}
  .scene-top{top:15px}
  .scene-foot{bottom:13px}
  .live-badge{padding:5px 10px}
- .live-badge .truth{font-size:9px}
+ .live-badge .truth{font-size:11px}
  .mode-pick,.light-pick{padding:3px}
  .mode-pick button,.light-pick button{min-height:34px;padding:7px 11px;font-size:13px;gap:5px}
  .scene .icon{width:16px;height:16px}
@@ -630,7 +642,7 @@ footer a .icon{margin-left:5px}
  .telemetry dt{font-size:10px;letter-spacing:.07em;margin-bottom:3px}
  .telemetry .next{min-width:0;max-width:47%}
  .player-note{padding:0 var(--edge);display:flex;align-items:start;gap:10px;margin-top:13px}
- .player-note,.player-note .computed{font-size:12px;line-height:1.35}
+ .player-note,.player-note .computed{font-size:13px;line-height:1.35}
  .player-note span{max-width:48%}
  .jump{gap:11px;margin-top:24px}
  .jump>p{font-size:11px}
@@ -642,26 +654,36 @@ footer a .icon{margin-left:5px}
  .overview .map-stage .chart-map{max-height:100%}
  .overview .map-stage{max-width:100%;width:100%}
  .route-layout{gap:21px}
+ .route-summary strong{font-size:21px}
+ .route-summary p{font-size:14px;line-height:1.5;text-wrap:pretty}
+ [aria-pressed=true] .selected-note{margin-left:26px}
+ .lead-mark,.panorama-proof .truth{font-size:11.5px}
+ .hours,.sun-readout span{font-size:13px}
+ #wear figcaption,#wear figcaption .truth{font-size:13px}
+
  .chart-map{border-radius:7px}
  .paths polyline{stroke-width:3}
  .paths .travelled{stroke-width:2}
- .spot b{font-size:8px}
- .spot.houses b{left:6px;top:10px}
+ .spot b{font-size:12px}
+ .spot.houses b{left:10px;top:6px}
+ .pin-a b{left:-45px}
  .spot:before{width:4px;height:4px}
  .spot.croix b{left:-3px}
  .spot.view b,.spot.ridge b{display:none}
  .meet i{width:20px;height:20px;font-size:11px;line-height:16px}
- .meet b{font-size:9px;top:13px}
- .pin-b b{right:-2px;top:13px}
+ .meet b{font-size:12px;top:13px}
+ .pin-b b{right:-8px;top:13px;text-align:right;white-space:normal;width:80px;text-wrap:balance}
+ .scale-bar{top:2%;bottom:auto}
+ .north{right:1.75%;top:3%}
  .turnspot{width:9px;height:9px;border-width:2px}
  .position{width:11px;height:11px}
- .north,.scale-bar{font-size:9px}
+ .north,.scale-bar{font-size:12px;white-space:nowrap}
  .north .icon{width:15px;height:15px}
- .attrib .citation{font-size:9px}
- .map-key{gap:15px;font-size:11.5px;margin-top:14px}
+ .attrib .citation{font-size:11.5px}
+ .map-key{gap:9px 14px;font-size:13px;margin-top:14px}
  .map-key span{gap:6px}
  .profile-wrap{margin-top:24px}
- .profile-top,.profile-axis{font-size:12px}
+ .profile-top,.profile-axis,.ends{font-size:14px}
  #profile{height:59px}
  .choices{grid-template-columns:100%}
  .option-head{flex-wrap:nowrap}
@@ -671,7 +693,7 @@ footer a .icon{margin-left:5px}
  .values,.type-note{padding-left:26px}
  .values{display:flex;margin:7px 0 3px;gap:8px;font-size:13px}
  .values span+span:before{display:inline-block;margin-right:8px}
- .type-note{font-size:12px}
+ .type-note{font-size:13px}
  #follow-route{font-size:15px}
  .route-footnotes{margin-top:22px;gap:12px}
  .dispute{margin-top:27px;padding-block:22px}
@@ -712,7 +734,7 @@ footer a .icon{margin-left:5px}
  .date-select button{width:39px;height:39px}
  .sun-readout{margin-bottom:19px}
  .sun-first{border-bottom:1px solid var(--line);padding-bottom:24px}
- .sun-table table{font-size:11.5px;line-height:1.4;letter-spacing:-.015em}
+ .sun-table table{font-size:13px;line-height:1.4;letter-spacing:-.015em}
  .sun-table th,.sun-table td{padding:9px 1px}
  .weather{display:block}
  .weather>div{display:flex;gap:7px 14px;margin-top:16px}
@@ -755,8 +777,11 @@ footer a .icon{margin-left:5px}
  .map-link{font-size:14px}
  .byline>span{display:block}
  .legend .truth{font-size:12px}
+ .map-key{gap:9px}
+ .route-summary p{font-size:14px;display:grid;grid-template-columns:repeat(2,1fr)}
+ .route-summary p span+span:before{display:none}
  .date-select button{height:36px;width:36px}
- .sun-table table{font-size:10.5px}
+ .sun-table table{font-size:12px}
  .option-head{font-size:14px}
  .option-head .estimated{font-size:13px}
  .values{font-size:12px}
@@ -792,15 +817,18 @@ footer a .icon{margin-left:5px}
 #short-choice{display:none}
 .chart-map .line{cursor:crosshair;pointer-events:stroke}
 @media(max-width:740px){
- .status small{font-size:9.5px}
- .photo-title{font-size:11px;line-height:1.32;gap:4px}.photo-title span{text-wrap:balance}
+ .status small{font-size:11px}
+ .photo-title{font-size:13px;line-height:1.32;gap:5px;align-items:flex-start}
+ .photo-title .photo-bullet{display:none}
+ .photo-title>span>span:last-child{display:block}
+ .photo-title>.fact{margin-top:2px}
  .photo-controls{gap:7px}
  .photo-controls .round{min-width:40px;width:40px;min-height:40px}
  .mini-key,.pin-key{gap:8px 14px}
  .pin-key{margin-top:16px}
  .mini-key .truth,.pin-key .truth{width:100%;font-size:10.5px}
  .mini-key .truth{justify-content:center}
- .pin-key,.pin-key .citation{font-size:12px}
+ .pin-key,.pin-key .citation,.mini-key,.mini-key .citation{font-size:13px}
  #player{scroll-margin-top:78px}
 }
 @media(max-width:490px),(min-width:961px) and (max-width:1120px) {
@@ -837,7 +865,24 @@ footer a .icon{margin-left:5px}
 #sample-light:not(:empty){font-weight:bold;margin:0 0 11px;color:var(--forest)}
 @media(max-width:740px){
  .heights dl{grid-template-columns:1fr}
+ .footplan text{font-size:14px}
+ .footplan .unit{font-size:13px}
  .skip-halt{top:67px;left:15px}
- .profile-info{font-size:12px;gap:4px 10px}
+ .profile-info{font-size:14px;gap:4px 10px}
  .scene:has(.overview:not([hidden])) .skip-halt{bottom:11px;top:auto;left:auto;right:13px;transform:none}
+}
+/* The map can be narrower in two columns than on a tablet in portrait.
+   Position labels using the actual map width in either presentation. */
+.chart-map{container-type:inline-size}
+@container(max-width:560px){
+ .pin-a b{left:-39px}
+ .spot.houses b{left:13px;top:7px}
+ .spot.croix b{left:-8px}
+ .spot.ridge b{top:-3em;left:8px}
+}
+@container(max-width:385px){
+ .pin-a b{left:-45px}
+ .spot.houses b{left:10px;top:6px}
+ .spot.croix b{left:-3px}
+ .spot.ridge b,.spot.view b{display:none}
 }
